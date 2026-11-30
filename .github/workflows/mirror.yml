@@ -1,3 +1,4 @@
+# Resync trigger: refresh tree and README from Gitee.
 name: mirror-from-gitee
 
 on:
