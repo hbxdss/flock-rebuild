@@ -1,0 +1,9 @@
+qa/shots/
+qa/sites/
+qa/scratch/
+qa/audit/
+qa/crosssite/
+qa/crosssite2/
+*.pyc
+__pycache__/
+.DS_Store

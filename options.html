@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Flock Rebuild · 设置</title>
+<style>
+  :root {
+    --ink: #e9e9f2;
+    --dim: #9a9aa8;
+    --line: #2b2b38;
+    --panel: #17171f;
+    --accent: #5b5bd6;
+    --accent2: #0f9d8f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 18px 26px;
+    font: 13px/1.55 -apple-system, "Segoe UI", "Noto Sans SC", system-ui, sans-serif;
+    background: var(--panel); color: var(--ink); width: 360px;
+  }
+  h1 { font-size: 15px; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--dim); font-size: 12px; margin-bottom: 16px; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 8px; margin: 0 0 12px; }
+  legend { color: var(--dim); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 0 6px; }
+  label.row { display: flex; gap: 9px; align-items: flex-start; padding: 7px 4px; border-radius: 7px; cursor: pointer; }
+  label.row:hover { background: #1f1f2a; }
+  input[type="radio"] { accent-color: var(--accent); margin-top: 2px; }
+  .row b { display: block; font-weight: 600; }
+  .row span { color: var(--dim); font-size: 11.5px; }
+  textarea {
+    width: 100%; min-height: 68px; resize: vertical; margin-top: 8px;
+    background: #101018; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .hint { color: var(--dim); font-size: 11.5px; margin: 6px 2px 0; }
+  button {
+    appearance: none; border: 0; border-radius: 8px; padding: 9px 14px;
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    background: linear-gradient(180deg, #6a6ae0, #4b4bbd); color: #fff;
+  }
+  button.ghost { background: #23232e; color: var(--ink); }
+  .bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  #status { color: var(--accent2); font-size: 12px; min-height: 18px; }
+  #status.warn { color: #e0a44a; }
+</style>
+</head>
+<body>
+  <h1>Flock Rebuild</h1>
+  <div class="sub">让一群光标把页面拆开再装回去。什么时候开始，由你决定。</div>
+
+  <fieldset>
+    <legend>自动播放</legend>
+    <label class="row">
+      <input type="radio" name="mode" value="click" />
+      <span><b>仅在我点击时</b><span>默认。不申请任何站点权限。</span></span>
+    </label>
+    <label class="row">
+      <input type="radio" name="mode" value="sites" />
+      <span><b>只在我选定的站点</b><span>页面加载完成后自动播放，需要你授权这些站点。</span></span>
+    </label>
+    <label class="row">
+      <input type="radio" name="mode" value="all" />
+      <span><b>在每个站点</b><span>覆盖面最广，权限也最大；自动播放时媒体只能显示占位。</span></span>
+    </label>
+    <textarea id="sites" placeholder="example.com&#10;docs.example.org" spellcheck="false"></textarea>
+    <div class="hint">每行一个域名，子域名会自动匹配。</div>
+  </fieldset>
+
+  <div class="bar">
+    <button id="save">保存</button>
+    <button id="release" class="ghost">收回站点权限</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Harbor 工作台 · 把散落的工作收进一个湾口</title>
+<style>
+  :root {
+    --ink: #191920;
+    --muted: #61616e;
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --line: #e4e2db;
+    --accent: #2f5bd7;
+    --accent-soft: #e8edfc;
+    --warm: #d2703a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 "Inter", -apple-system, "Segoe UI", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.18; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1120px, calc(100% - 56px)); margin: 0 auto; }
+
+  /* header */
+  header.top {
+    position: fixed; inset: 0 0 auto; height: 62px; z-index: 20;
+    background: rgba(247, 246, 242, .82); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 22px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 650; letter-spacing: -.01em; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); position: relative; overflow: hidden; }
+  .brand-mark::after { content: ""; position: absolute; inset: 6px; border-radius: 4px; border: 2px solid #fff; opacity: .85; }
+  nav.links { display: flex; gap: 4px; margin-left: 6px; }
+  nav.links a { padding: 7px 11px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+  nav.links a:hover { background: #ecebe5; color: var(--ink); }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .pill { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; }
+  .pill.solid { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(140deg, #cfe0ff, #9bb8f5); border: 1px solid var(--line); }
+
+  main { padding-top: 62px; }
+
+  /* hero */
+  .hero { padding: 74px 0 54px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--warm); margin-bottom: 18px; }
+  .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--warm); display: inline-block; }
+  .hero h1 { font-size: clamp(34px, 4.4vw, 52px); max-width: 13ch; }
+  .hero p.lede { color: var(--muted); font-size: 17px; max-width: 46ch; margin: 18px 0 26px; }
+  .cta { display: flex; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 11px; font-weight: 620; font-size: 14.5px; }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 8px 22px -10px rgba(47, 91, 215, .7); }
+  .btn.ghost { border: 1px solid var(--line); background: #fff; }
+  .hero-visual {
+    position: relative; border-radius: 20px; background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 24px 60px -34px rgba(25, 25, 32, .35); padding: 14px; transform: rotate(-1.1deg);
+  }
+  .app-window { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf7; }
+  .app-bar { display: flex; align-items: center; gap: 6px; padding: 9px 11px; background: #eeede7; border-bottom: 1px solid var(--line); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #c9c7bf; }
+  .app-bar span.title { margin-left: 8px; font-size: 12px; color: var(--muted); }
+  .app-body { padding: 16px; display: grid; gap: 10px; }
+  .skel { height: 12px; border-radius: 6px; background: #e6e4dc; }
+  .skel.short { width: 62%; }
+  .skel.tiny { width: 34%; }
+  .tile-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px; }
+  .tile b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .tile em { font-style: normal; font-size: 18px; font-weight: 680; letter-spacing: -.02em; }
+  .float-badge {
+    position: absolute; right: -14px; bottom: -16px; background: var(--ink); color: #fff;
+    font-size: 11.5px; padding: 7px 11px; border-radius: 9px; box-shadow: 0 12px 24px -14px rgba(0,0,0,.6);
+  }
+
+  .logos { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .logos .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: #8b8b96; font-size: 13px; letter-spacing: .04em; }
+  .logos span.mark { font-weight: 620; letter-spacing: -.01em; color: #6d6d7a; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: clamp(26px, 3vw, 34px); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
+  .section-head p { margin: 0; color: var(--muted); max-width: 36ch; font-size: 15px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .card:hover { border-color: #cfcdc4; box-shadow: 0 12px 30px -22px rgba(25,25,32,.45); }
+  .ico { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-weight: 700; }
+  .card h3 { font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card .more { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: auto; }
+
+  .stats { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 8px 0; }
+  .stat b { display: block; font-size: 30px; letter-spacing: -.03em; }
+  .stat span { color: var(--muted); font-size: 13.5px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: center; }
+  .split ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .split li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--muted); }
+  .split li svg { flex: none; margin-top: 3px; }
+  .quote-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .quote-card blockquote { margin: 0 0 16px; font-size: 16px; line-height: 1.6; }
+  .who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .who .avatar { width: 34px; height: 34px; }
+
+  .form-band { background: var(--ink); color: #f4f3ee; border-radius: 18px; padding: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; }
+  .form-band h2 { color: #fff; }
+  .form-band p { color: #b9b9c4; margin: 12px 0 0; font-size: 14.5px; }
+  form.news { display: grid; gap: 10px; }
+  form.news label { font-size: 12px; color: #a9a9b6; letter-spacing: .04em; text-transform: uppercase; }
+  form.news input, form.news select {
+    width: 100%; padding: 11px 13px; border-radius: 9px; border: 1px solid #3a3a48;
+    background: #20202b; color: #efefF4; font-size: 14px;
+  }
+  form.news input::placeholder { color: #71717f; }
+  form.news button { padding: 11px 16px; border: 0; border-radius: 9px; background: #fff; color: var(--ink); font-weight: 650; cursor: pointer; }
+
+  table.pricing { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 14px; }
+  table.pricing th, table.pricing td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  table.pricing th { background: #fbfaf7; font-weight: 620; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  table.pricing tr:last-child td { border-bottom: 0; }
+  table.pricing td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 46px 0 60px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px; }
+  footer h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  footer a { display: block; font-size: 13.5px; color: #55555f; padding: 3px 0; }
+  .fine { margin-top: 30px; color: #8b8b96; font-size: 12.5px; display: flex; justify-content: space-between; gap: 20px; }
+
+  .demo-bar { position: fixed; right: 18px; bottom: 16px; z-index: 30;
+    display: flex; align-items: center; gap: 10px; background: rgba(25,25,32,.92); color: #fff;
+    padding: 8px 10px 8px 16px; border-radius: 12px; font-size: 12.5px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); }
+  .demo-bar b { font-weight: 600; }
+  .demo-bar button { border: 0; background: #fff; color: var(--ink); padding: 8px 13px; border-radius: 8px; font-weight: 650; cursor: pointer; }
+  .demo-bar .hint { color: #a9a9b6; }
+
+  @media (max-width: 900px) {
+    .hero, .split, .form-band { grid-template-columns: 1fr; }
+    .grid3, .stats .wrap, .tile-row, footer .cols { grid-template-columns: 1fr 1fr; }
+    nav.links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark"></span>Harbor</div>
+    <nav class="links">
+      <a href="#features">功能</a>
+      <a href="#workflow">工作流</a>
+      <a href="#pricing">价格</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <div class="top-right">
+      <span class="pill">搜索 ⌘K</span>
+      <span class="pill solid">免费试用</span>
+      <span class="avatar"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" style="padding-top:74px">
+    <div>
+      <div class="kicker"><i></i>面向交付团队的工作台</div>
+      <h1>把散落的工作，收进同一个湾口</h1>
+      <p class="lede">需求、任务、评审和交付记录都在一处。所有讨论留在上下文里，不再靠截图和转述接力。</p>
+      <div class="cta">
+        <span class="btn primary">开始使用 · 免费</span>
+        <span class="btn ghost">看 3 分钟演示</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="app-window">
+        <div class="app-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">Harbor · 迭代 34</span></div>
+        <div class="app-body">
+          <div class="skel"></div>
+          <div class="skel short"></div>
+          <div class="tile-row">
+            <div class="tile"><b>进行中</b><em>18</em></div>
+            <div class="tile"><b>待评审</b><em>6</em></div>
+            <div class="tile"><b>本周完成</b><em>41</em></div>
+          </div>
+          <div class="skel tiny" style="margin-top:6px"></div>
+          <div class="skel short"></div>
+        </div>
+      </div>
+      <span class="float-badge">交付准时率 +23%</span>
+    </div>
+  </section>
+
+  <div class="logos">
+    <div class="wrap">
+      <span>被这些团队日常使用</span>
+      <span class="mark">Northwind</span>
+      <span class="mark">Kestrel</span>
+      <span class="mark">Blue Harbor</span>
+      <span class="mark">Sable &amp; Co</span>
+      <span class="mark">Tide Labs</span>
+    </div>
+  </div>
+
+  <section id="features" class="wrap">
+    <div class="section-head">
+      <h2>三件事，做扎实</h2>
+      <p>不追求功能数量，把团队每天真正重复的三件事做到不需要解释。</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico">⌘</div>
+        <h3>任务自带上下文</h3>
+        <p>每条任务链回原始需求、讨论串和改动记录，接手的人不用再问“这是在说什么”。</p>
+        <span class="more">了解任务模型 →</span>
+      </div>
+      <div class="card">
+        <div class="ico">◷</div>
+        <h3>节奏看得见</h3>
+        <p>按周聚合吞吐与阻塞，谁被卡住、卡了多久，一眼看到，而不是月底复盘才发现。</p>
+        <span class="more">查看节奏视图 →</span>
+      </div>
+      <div class="card">
+        <div class="ico">⤳</div>
+        <h3>交付一条线</h3>
+        <p>从分支到发布串成一条记录，回滚时能直接定位到当初的决策和评审意见。</p>
+        <span class="more">看交付链路 →</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>12k+</b><span>活跃团队</span></div>
+      <div class="stat"><b>38%</b><span>会议时长下降</span></div>
+      <div class="stat"><b>4.9/5</b><span>用户评分</span></div>
+      <div class="stat"><b>99.95%</b><span>过去 90 天可用性</span></div>
+    </div>
+  </div>
+
+  <section id="workflow" class="wrap split">
+    <div>
+      <h2>评审不再是一个黑箱</h2>
+      <ul>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8.5l3.6 3.6L14 3.6" stroke="#2f5bd7" stroke-width="2" stroke-linecap="round"/></svg>
+          每份评审带明确的通过条件，而不是靠感觉投票。
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8.5l3.6 3.6L14 3.6" stroke="#2f5bd7" stroke-width="2" stroke-linecap="round"/></svg>
+          意见按文件和行聚合，讨论结束即归档到任务。
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8.5l3.6 3.6L14 3.6" stroke="#2f5bd7" stroke-width="2" stroke-linecap="round"/></svg>
+          超时自动升级，卡住的评审不会静默消失。
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8.5l3.6 3.6L14 3.6" stroke="#2f5bd7" stroke-width="2" stroke-linecap="round"/></svg>
+          合并前的检查结果直接写进交付记录。
+        </li>
+      </ul>
+    </div>
+    <div class="quote-card">
+      <blockquote>“我们原来每周要花两个小时对齐状态。现在打开 Harbor，谁在等谁一目了然，那两小时直接还给了开发。”</blockquote>
+      <div class="who"><span class="avatar"></span><span><b style="color:#191920">林岚</b> · 工程负责人，Kestrel</span></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="form-band">
+      <div>
+        <h2>每周一封，只写我们改了什么</h2>
+        <p>不发促销，不做案例包装。想了解 Harbor 的真实迭代节奏，留个邮箱。</p>
+      </div>
+      <form class="news" onsubmit="return false">
+        <label for="email">工作邮箱</label>
+        <input id="email" type="email" placeholder="you@company.com" />
+        <label for="size">团队规模</label>
+        <select id="size">
+          <option>1–10 人</option>
+          <option selected>11–40 人</option>
+          <option>41–120 人</option>
+          <option>120 人以上</option>
+        </select>
+        <button type="submit">订阅更新</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap">
+    <div class="section-head">
+      <h2>按人计费，随时可退</h2>
+      <p>年付打八折，超出的人头按天折算，不设最低席位。</p>
+    </div>
+    <table class="pricing">
+      <thead>
+        <tr><th>方案</th><th>价格</th><th>包含</th><th>适合</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Free</td><td class="num">¥0</td><td>3 个项目，30 天历史</td><td>试水</td></tr>
+        <tr><td>Team</td><td class="num">¥68 / 人 / 月</td><td>无限项目，完整评审流，SSO</td><td>成长型团队</td></tr>
+        <tr><td>Business</td><td class="num">¥128 / 人 / 月</td><td>审计日志，私有部署选项，专属支持</td><td>多团队协作</td></tr>
+        <tr><td>Enterprise</td><td class="num">按需</td><td>SLA、合规评估、驻场培训</td><td>大型组织</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><span class="brand-mark"></span>Harbor</div>
+        <p style="color:#61616e;font-size:13.5px;max-width:30ch">一个让交付过程可被追溯的工作台。上海 · 远程优先。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="#features">功能</a><a href="#pricing">价格</a><a href="#docs">更新日志</a><a href="#docs">状态页</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="#docs">文档</a><a href="#docs">API</a><a href="#docs">迁移指南</a><a href="#docs">社区</a>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <a href="#docs">关于我们</a><a href="#docs">招聘</a><a href="#docs">隐私</a><a href="#docs">条款</a>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 Harbor Labs</span><span>本页为 Flock Rebuild 的演示样本页，内容为虚构。</span></div>
+  </div>
+</footer>
+
+<div class="demo-bar">
+  <b>Flock 测试页</b>
+  <span class="hint" id="hint">先感受一下页面，再让它被拆开重建</span>
+  <button id="go">开始重建</button>
+</div>
+
+<script src="../src/util.js"></script>
+<script src="../src/audio.js"></script>
+<script src="../src/snapshot.js"></script>
+<script src="../src/build.js"></script>
+<script src="../src/main.js"></script>
+<script>
+(function () {
+  const hint = document.getElementById("hint");
+  const btn = document.getElementById("go");
+  const params = new URLSearchParams(location.search);
+  const speed = parseFloat(params.get("speed") || "1") || 1;
+
+  function ready() {
+    return window.Flock && typeof window.Flock.start === "function";
+  }
+  function launch() {
+    if (!ready()) {
+      hint.textContent = "引擎还没就位（src/main.js）";
+      return;
+    }
+    btn.disabled = true;
+    window.Flock.start({ speed: speed });
+  }
+  btn.addEventListener("click", launch);
+  if (params.get("auto") === "1") {
+    const wait = setInterval(() => {
+      if (ready()) {
+        clearInterval(wait);
+        setTimeout(launch, 500);
+      }
+    }, 200);
+    setTimeout(() => clearInterval(wait), 8000);
+  }
+  window.demoLaunch = launch;
+})();
+</script>
+</body>
+</html>
