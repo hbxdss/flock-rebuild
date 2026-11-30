@@ -30,7 +30,7 @@
 
 手机 Chrome / Safari **装不了扩展**（移动端浏览器没有扩展接口），所以手机上走用户脚本这一条路：
 
-- **iPhone / iPad**：App Store 装 **Userscripts**（Safari 扩展），到 设置 → Safari → 扩展 里打开它并允许访问所有网站；然后在 Safari 里打开 `dist/flock-rebuild.user.js` 的链接（raw 或 Gitee 附件都行），Userscripts 会弹安装页。
+- **iPhone / iPad**：App Store 装 **Userscripts**（Safari 扩展），到 设置 → Safari → 扩展 里打开它并允许访问所有网站；然后在 Safari 里打开 `dist/flock-rebuild.user.js` 的 raw 链接（GitHub 或 Gitee 都行），Userscripts 会弹安装页。
 - **Android**：装 **Firefox** 后在附加组件里装 **Tampermonkey**，或者用 **Kiwi Browser** 装 Tampermonkey；之后同样打开 `.user.js` 安装。Android 上的 Kiwi 也支持直接加载扩展 zip，但稳定性不如油猴这条路。
 - 手机上没有 Alt+Shift+R 这种组合键，**点右下角的小圆钮开始**，再点一次或按工具栏的 **✕ / Live** 结束。工具栏在触屏设备上常驻不自动隐藏，标签收成图标，`Go live` 缩成 `Live`。
 - 手指在页面上上滑就是「滚动解锁」：覆盖层会把竖向拖拽转发给文档，往下滑得越多，加入的光标越多，下面的内容才建得出来。
@@ -40,10 +40,17 @@
 
 不上应用商店，两个渠道都按「仓库 + Release 附件」的方式发：
 
-| 用途 | 文件 |
-| --- | --- |
-| 解压加载 / 商店以外安装 | `dist/flock-rebuild-0.2.1.zip`（Release 附件） |
-| Tampermonkey | `dist/flock-rebuild.user.js`（可以直接给 raw 链接） |
+| 渠道 | 仓库 | 0.2.1 附件 |
+| --- | --- | --- |
+| GitHub | https://github.com/hbxdss/flock-rebuild | [zip](https://github.com/hbxdss/flock-rebuild/releases/download/v0.2.1/flock-rebuild-0.2.1.zip) · [user.js](https://github.com/hbxdss/flock-rebuild/releases/download/v0.2.1/flock-rebuild.user.js) |
+| Gitee | https://gitee.com/hbxdss/flock-rebuild | [zip](https://gitee.com/hbxdss/flock-rebuild/releases/download/v0.2.1/flock-rebuild-0.2.1.zip) · [user.js](https://gitee.com/hbxdss/flock-rebuild/releases/download/v0.2.1/flock-rebuild.user.js) |
+
+Tampermonkey 直接装 raw 版本也行：
+
+- GitHub：https://raw.githubusercontent.com/hbxdss/flock-rebuild/main/dist/flock-rebuild.user.js
+- Gitee：https://gitee.com/hbxdss/flock-rebuild/raw/master/dist/flock-rebuild.user.js
+
+GitHub 仓库由 Actions 从 Gitee 主仓同步（`.github/workflows/mirror.yml`），每次同步后按 `manifest.json` 的版本号重建 zip 并更新 Release；两边内容一致，以 Gitee 为准。
 
 仓库里只放源码、demo、脚本和 `dist/` 两个产物；`qa/` 下的截图与实测中间结果在 `.gitignore` 里，不进仓库。仓库根目录就是扩展根目录，克隆下来运行 `python3 scripts/make_icons.py`（若 `icons/` 缺失）后即可「加载已解压」。
 
