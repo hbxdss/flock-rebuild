@@ -4,7 +4,7 @@
 
 ## 0. 先决条件
 
-- 本机装好 git，并且已经能推送到你的账号（`gh auth login` 或配好 SSH key）。
+- 两个仓库已建好并已发布 v0.2.1：GitHub / Gitee 均可直接下载附件，本文件保留作复刻或迁移步骤。
 - 每次发版按顺序跑：`python3 scripts/build_userscript.py` → `bash scripts/package.sh` → 更新 `CHANGELOG.md` 与 `manifest.json` 里的版本号。
 
 ## 1. 首次发布到 GitHub
@@ -15,7 +15,7 @@ git init
 git add .
 git commit -m "Flock Rebuild 0.2.1"
 git branch -M main
-git remote add origin git@github.com:<你的账号>/flock-rebuild.git
+git remote add origin git@github.com:hbxdss/flock-rebuild.git
 git push -u origin main
 ```
 
@@ -28,7 +28,7 @@ git push -u origin main
 装扩展的人下载 zip 解压 → `chrome://extensions` 开开发者模式 → 加载已解压。装脚本的人直接点：
 
 ```
-https://raw.githubusercontent.com/<你的账号>/flock-rebuild/v0.2.1/dist/flock-rebuild.user.js
+https://raw.githubusercontent.com/hbxdss/flock-rebuild/v0.2.1/dist/flock-rebuild.user.js
 ```
 
 Tampermonkey 会识别 `.user.js` 后缀并弹安装页。用 `main` 分支的 raw 链接也行，但版本会随提交变，Release 固定 tag 更稳。
@@ -38,7 +38,7 @@ Tampermonkey 会识别 `.user.js` 后缀并弹安装页。用 `main` 分支的 r
 新建公开仓库（不要勾「使用 Readme 初始化」，否则要先 pull）：
 
 ```bash
-git remote add gitee git@gitee.com:<你的账号>/flock-rebuild.git
+git remote add gitee git@gitee.com:hbxdss/flock-rebuild.git
 git push gitee main
 git push gitee --tags
 ```
@@ -48,7 +48,7 @@ git push gitee --tags
 Gitee 的 raw 链接：
 
 ```
-https://gitee.com/<你的账号>/flock-rebuild/raw/v0.2.1/dist/flock-rebuild.user.js
+https://gitee.com/hbxdss/flock-rebuild/raw/v0.2.1/dist/flock-rebuild.user.js
 ```
 
 注意：Gitee 的 raw 对 `.user.js` 有时会以 `text/plain` 返回，Tampermonkey 可能不弹安装页；这种情况下把链接贴进 Tampermonkey 的「实用工具 → 从 URL 安装」里，或者直接复制脚本内容新建。
